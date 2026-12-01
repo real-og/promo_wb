@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акции WB</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div><h1>Акции WB</h1><p>Календарь, цены и решения по товарам</p></div>
+  <span id="connection"></span>
+</header>
+<nav aria-label="Разделы">
+  <button data-tab="calendar" aria-pressed="true">Календарь</button>
+  <button data-tab="journal" aria-pressed="false">Решения</button>
+  <button data-tab="inputs" aria-pressed="false">Себестоимость и расходы</button>
+</nav>
+<main>
+  <p id="status" role="status"></p>
+  <section id="calendar">
+    <div class="section-title"><h2>Календарь акций</h2><button class="primary" data-sync="calendar">Обновить из WB</button></div>
+    <p id="calendar-time" class="muted"></p>
+    <div id="alerts"></div>
+    <div id="promotions" class="promotions"></div>
+    <section id="detail" hidden></section>
+  </section>
+  <section id="journal" hidden>
+    <div class="section-title"><h2>Решения</h2><button class="primary" data-sync="sales">Обновить продажи</button></div>
+    <p id="sales-time" class="muted"></p>
+    <form id="decision">
+      <label>ID акции<input type="number" min="1" name="promo" required></label>
+      <label>Артикул WB<input type="number" min="1" name="nm" required></label>
+      <label>Решение<select name="action"><option value="decline">Пропустить</option><option value="enter">Войти</option><option value="continue">Продолжить</option><option value="exit">Выйти</option></select></label>
+      <label>Фактическое начало участия (Минск)<input type="datetime-local" name="start"></label>
+      <label class="wide">Обоснование<textarea name="reason" maxlength="2000" rows="3" required></textarea></label>
+      <div class="wide"><button class="primary">Записать решение</button> <span class="muted">Запись сохраняется в журнале приложения.</span></div>
+    </form>
+    <div id="decisions"></div>
+    <section id="report" hidden></section>
+  </section>
+  <section id="inputs" hidden>
+    <h2>Себестоимость и расходы</h2>
+    <article>
+      <h3>Экономика участия</h3>
+      <p class="muted">Укажите ожидаемое начисление WB на единицу и расходы, которые в него ещё не включены. Сценарий помогает оценить вход до изменения цены.</p>
+      <form id="forecast">
+        <label>Артикул WB<input type="number" min="1" name="nm" required></label>
+        <label>Цена в акции, ₽<input type="number" min="0" step="0.01" name="price" required></label>
+        <label>Начисление WB за продажу, ₽<input type="number" min="0" step="0.01" name="payment" required></label>
+        <label>Доп. расходы WB на единицу, ₽<input type="number" min="0" step="0.01" name="wb" required></label>
+        <label>Реклама на единицу, ₽<input type="number" min="0" step="0.01" name="ads" required></label>
+        <label>Выкупы за 72 часа (прогноз)<input type="number" min="1" name="units" required></label>
+        <div><button class="primary">Рассчитать</button></div>
+      </form>
+      <p id="forecast-result" role="status"></p>
+    </article>
+    <article>
+      <h3>Импорт себестоимости</h3>
+      <p class="muted">CSV или XLSX. Колонки: <code>nm_id</code>, <code>unit_cost_rub</code>, <code>effective_from</code> (ГГГГ-ММ-ДД).</p>
+      <form id="costs"><label>Файл<input type="file" name="file" accept=".csv,.xlsx" required></label><div><button class="primary">Импортировать</button></div></form>
+      <p id="cost-count" class="muted"></p>
+    </article>
+    <article>
+      <h3>Нижний порог цены</h3>
+      <form id="floor">
+        <label>Артикул WB<input type="number" min="1" name="nm" required></label>
+        <label>Минимальная цена, ₽<input type="number" min="0" step="0.01" name="amount" required></label>
+        <div><button class="primary">Сохранить</button></div>
+      </form>
+      <p id="floors" class="muted"></p>
+    </article>
+    <article>
+      <h3>Расходы по товару за день</h3>
+      <p class="muted">Укажите фактические расходы на рекламу и дополнительные расходы WB, которые ещё не учтены в начислении за продажу. Если расхода не было, укажите ноль.</p>
+      <form id="expenses">
+        <label>Артикул WB<input type="number" min="1" name="nm" required></label>
+        <label>Дата (Минск)<input type="date" name="day" required></label>
+        <label>Расходы на рекламу, ₽<input type="number" min="0" step="0.01" name="ads" required></label>
+        <label>Дополнительные расходы WB, ₽<input type="number" min="0" step="0.01" name="wb" required></label>
+        <label class="checkbox"><input type="checkbox" name="advertising"> Товар рекламировался</label>
+        <div><button class="primary">Сохранить</button></div>
+      </form>
+    </article>
+  </section>
+</main>
+</body>
+</html>
