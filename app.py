@@ -13,7 +13,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-ROOT = Path(__file__).parent
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env", override=False, interpolate=False)
 DB = Path(os.getenv("PROMO_DB", ROOT / "data" / "promo.sqlite3"))
 TZ = timezone(timedelta(hours=3))
 CAL = "dp-calendar-api.wildberries.ru"
